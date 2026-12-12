@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Swetha — Portfolio
 
-## Getting Started
+Personal portfolio for Swetha, Software Engineer (Backend / Full Stack).
+Built with **Next.js (App Router) · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide React**.
 
-First, run the development server:
+## Run locally
+
+Requires Node.js 20.9+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text, links, skills and projects live in **`src/data/portfolio.ts`** — components read from it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Resume PDF | put your file at **`public/resume.pdf`** (the download buttons pick it up automatically) |
+| Phone number | `profile.phone` / `profile.phoneHref` in `src/data/portfolio.ts` |
+| Live demo link | add `live: "https://…"` to a project — the "Live demo" button only shows when set |
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/            layout (metadata/SEO), page, globals.css, icon.svg, opengraph-image, robots, sitemap
+  components/
+    layout/       Navbar, Footer, MotionProvider
+    sections/     Hero, About, Experience, Skills, Projects, Education, Contact, ContactForm
+    ui/           Reveal, SectionHeading, ResumeButton, Marquee, ProjectVisual, icons, CurrentYear
+  data/           portfolio.ts — all content
+  hooks/          useActiveSection (nav highlight)
+  lib/            site URL, cn helper
+public/           resume.pdf goes here
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy free on Vercel (Hobby plan)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create an empty repository on GitHub (e.g. `swetha-portfolio`), then push:
+   ```bash
+   git add -A
+   git commit -m "Portfolio website"
+   git branch -M main
+   git remote add origin https://github.com/Swetha-hub123/swetha-portfolio.git
+   git push -u origin main
+   ```
+2. Go to <https://vercel.com>, sign up with **Continue with GitHub** and choose the **Hobby** (free) plan.
+3. **Add New… → Project**, import the `swetha-portfolio` repository. Vercel detects Next.js; keep the defaults and click **Deploy**.
+4. After ~1 minute you get a URL like `https://swetha-portfolio.vercel.app`. Every later `git push` redeploys automatically.
+5. Optional: **Settings → Domains** to rename the `*.vercel.app` subdomain or attach a custom domain. If you use a custom domain, add the environment variable `NEXT_PUBLIC_SITE_URL=https://your-domain` (Settings → Environment Variables) so canonical and Open Graph URLs use it.
