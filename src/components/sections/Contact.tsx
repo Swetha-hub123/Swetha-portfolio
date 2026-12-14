@@ -18,12 +18,12 @@ const channels: Channel[] = [
   { label: "Phone", value: profile.phone, href: profile.phoneHref, external: false, Icon: Phone },
   {
     label: "LinkedIn",
-    value: "in/swetha-tech-profile",
+    value: profile.linkedinHandle,
     href: profile.linkedin,
     external: true,
     Icon: LinkedinIcon,
   },
-  { label: "GitHub", value: "Swetha-hub123", href: profile.github, external: true, Icon: GithubIcon },
+  { label: "GitHub", value: profile.githubHandle, href: profile.github, external: true, Icon: GithubIcon },
 ];
 
 export function Contact() {

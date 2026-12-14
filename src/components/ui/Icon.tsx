@@ -1,6 +1,7 @@
 import {
   Cloud,
   Database,
+  Gamepad2,
   GitBranch,
   LayoutTemplate,
   Server,
@@ -13,6 +14,7 @@ const icons = {
   shield: ShieldCheck,
   database: Database,
   git: GitBranch,
+  gamepad: Gamepad2,
   layout: LayoutTemplate,
   cloud: Cloud,
 } as const;

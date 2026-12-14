@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
 
 export function About() {
-  const [lead, ...rest] = about.paragraphs;
+  const { lead, paragraphs: rest } = about;
 
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-36">

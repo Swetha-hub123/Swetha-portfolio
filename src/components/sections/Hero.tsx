@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Briefcase, Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { ResumeButton } from "@/components/ui/ResumeButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
@@ -77,6 +77,13 @@ export function Hero() {
             </span>
             {profile.availability}
           </span>
+          <a
+            href="#experience"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-3 pr-4 text-xs text-mute backdrop-blur transition-colors hover:border-accent/50 hover:text-paper sm:text-sm"
+          >
+            <Briefcase className="size-3.5 text-accent" aria-hidden />
+            {profile.currentLabel}
+          </a>
         </motion.div>
 
         <motion.p
@@ -92,14 +99,15 @@ export function Hero() {
         <div className="flex items-end justify-between gap-6">
           <h1
             id="hero-title"
-            className="font-display text-[clamp(3.4rem,14.6vw,12.5rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em]"
+            className="font-display text-[clamp(2.9rem,12.4vw,10.75rem)] font-bold uppercase leading-[0.86] tracking-[-0.05em]"
           >
             <span className="sr-only">Swetha, </span>
-            <Line delay={0.15}>Software</Line>
+            <Line delay={0.15}>Full Stack</Line>
             <Line delay={0.27}>
-              <span className="text-outline">Engineer</span>
+              <span className="text-outline">Developer</span>
               <span className="text-accent">.</span>
             </Line>
+            <span className="sr-only"> and Software Engineer</span>
           </h1>
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}

@@ -1,5 +1,5 @@
-import { ArrowUpRight, ExternalLink } from "lucide-react";
-import { projects } from "@/data/portfolio";
+import { ArrowUpRight, Check, ExternalLink } from "lucide-react";
+import { profile, projects } from "@/data/portfolio";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
@@ -24,7 +24,7 @@ export function Projects() {
               <span className="text-accent">.</span>
             </>
           }
-          intro="Personal projects where I've designed and built applications end to end."
+          intro="Projects from my GitHub — frontend dashboards, an Express + OpenAI backend and game-state logic."
         />
 
         <ol className="space-y-8 md:space-y-10">
@@ -38,13 +38,13 @@ export function Projects() {
                 >
                   <div
                     className={cn(
-                      "relative aspect-[4/3] overflow-hidden border-line bg-ink-3 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[28rem]",
+                      "relative overflow-hidden border-line bg-ink-3 lg:min-h-[30rem]",
                       flipped ? "border-b lg:order-2 lg:border-b-0 lg:border-l" : "border-b lg:border-b-0 lg:border-r",
                     )}
                   >
                     <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />
-                    <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-                      <ProjectVisual type={project.visual} />
+                    <div className="relative transition-transform lg:absolute lg:inset-0 duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
+                      <ProjectVisual project={project} />
                     </div>
                     <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-ink/70 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-paper backdrop-blur">
                       {project.category}
@@ -57,33 +57,36 @@ export function Projects() {
                     </span>
                     <h3
                       id={`${project.id}-title`}
-                      className="mt-4 font-display text-4xl font-semibold leading-none tracking-[-0.03em] md:text-5xl"
+                      className="mt-4 font-display text-3xl font-semibold leading-[1.02] tracking-[-0.03em] md:text-[2.6rem]"
                     >
                       {project.name}
                     </h3>
-                    <p className="mt-6 leading-relaxed text-paper/90 text-pretty md:text-lg">
-                      {project.description}
-                    </p>
-                    {project.details && (
-                      <p className="mt-4 text-sm leading-relaxed text-mute text-pretty md:text-base">
-                        {project.details}
-                      </p>
-                    )}
+                    <p className="mt-5 leading-relaxed text-paper/85 text-pretty">{project.description}</p>
 
-                    {project.tags.length > 0 && (
-                      <ul className="mt-8 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
-                        {project.tags.map((tag) => (
-                          <li
-                            key={tag}
-                            className="rounded-full border border-line-2 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-mute"
-                          >
-                            {tag}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <h4 className="mt-7 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-mute-2">
+                      Key features
+                    </h4>
+                    <ul className="mt-3 space-y-2.5">
+                      {project.features.map((f) => (
+                        <li key={f} className="flex gap-3 text-sm leading-relaxed text-mute">
+                          <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    <div className="mt-auto flex flex-wrap gap-3 pt-10">
+                    <ul className="mt-7 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
+                      {project.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full border border-line-2 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-wider text-mute transition-colors duration-300 hover:border-accent/60 hover:text-paper"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-auto flex flex-wrap gap-3 pt-9">
                       <a
                         href={project.github}
                         target="_blank"
@@ -92,7 +95,7 @@ export function Projects() {
                         className="group/btn inline-flex h-11 items-center gap-2 rounded-full bg-paper px-5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-accent hover:text-white"
                       >
                         <GithubIcon className="size-4" />
-                        View on GitHub
+                        View code
                         <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" aria-hidden />
                       </a>
                       {project.live && (
@@ -117,7 +120,7 @@ export function Projects() {
 
         <Reveal className="mt-14 flex justify-center">
           <a
-            href="https://github.com/Swetha-hub123?tab=repositories"
+            href={`${profile.github}?tab=repositories`}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 border-b border-line-2 pb-1 text-mute transition-colors hover:border-accent hover:text-paper"

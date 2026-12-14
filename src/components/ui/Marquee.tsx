@@ -1,16 +1,17 @@
 import { Asterisk } from "lucide-react";
 
 const words = [
+  "Full Stack",
+  "Java Microservices",
   "REST APIs",
-  "Microservices",
-  "Authentication",
-  "Java",
+  "Access Control",
+  "Game Backend",
+  "PHP",
+  "MongoDB",
   "Redis",
-  "MySQL",
-  "TypeScript",
   "React",
-  "AWS",
-  "Backend Systems",
+  "TypeScript",
+  "Node.js",
 ];
 
 export function Marquee() {

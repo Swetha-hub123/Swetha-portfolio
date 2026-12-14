@@ -21,9 +21,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Swetha | Software Engineer & Backend Developer";
+const title = "Swetha | Full Stack Developer & Software Engineer";
 const description =
-  "Portfolio of Swetha, Software Engineer specializing in backend development, REST APIs, microservices, and full-stack engineering.";
+  "Portfolio of Swetha, Full Stack Developer and Software Engineer with backend engineering experience at Scopely — Java microservices, REST APIs, access control, caching and multiplayer game backends, plus React and TypeScript frontends.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -35,7 +35,11 @@ export const metadata: Metadata = {
   keywords: [
     "Swetha",
     "Software Engineer",
-    "Backend Developer",
+    "Backend Engineering",
+    "Game Backend Development",
+    "React",
+    "TypeScript",
+    "Scopely",
     "Full Stack Developer",
     "REST APIs",
     "Microservices",
